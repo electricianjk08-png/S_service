@@ -1,0 +1,7 @@
+const serviceNames=["House Wiring","Electrical Repair","New Electrical Installation","Fan & Ceiling Fan Repair","Switch & Socket Repair","MCB & DB Panel Work","Earthing Work","Inverter Repair","Motor & Starter Repair","Submersible Motor Repair","Light & LED Installation","Short Circuit Checking","Fault Finding","Other All Electrician Work"];
+const icons=["🏠","⚡","🔌","🌀","💡","🧰","🌍","🔋","⚙️","💧","💡","🔎","🛠️","➕"];
+const grid=document.getElementById("services"), select=document.getElementById("serviceSelect");
+if(grid) serviceNames.forEach((name,i)=>{const card=document.createElement("article");card.className="service-card";card.innerHTML=`<span>${icons[i]}</span><h3>${name}</h3>`;grid.appendChild(card);});
+if(select) serviceNames.forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;select.appendChild(option);});
+const form=document.getElementById("bookingForm");
+if(form) form.addEventListener("submit",e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());const bookings=JSON.parse(localStorage.getItem("sservice_demo_bookings")||"[]");bookings.push({...data,createdAt:new Date().toISOString(),status:"Demo request"});localStorage.setItem("sservice_demo_bookings",JSON.stringify(bookings));document.getElementById("formMessage").textContent="Demo booking saved on this device. Online booking will activate after Firebase setup.";form.reset();});
